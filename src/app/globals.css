@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-green: #1f3d2f;
+  --color-green-deep: #142a20;
+  --color-lime: #f5f6f4;
+  --color-brass: #b8924a;
+  --color-terracotta: #a8482a;
+  --color-terracotta-dark: #8a3a21;
+  /* The header, footer and dark sections. */
+  --color-ink: #100e0b;
+  --color-gold: #dcae5f;
+  --color-bronze: #8a6a2f;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-title);
+}
+
+@layer base {
+  body { @apply bg-lime font-sans text-green antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  /* Marcellus has one weight: never fake bolder ones. Lining figures keep numbers on the baseline. */
+  body { font-synthesis: none; font-variant-numeric: lining-nums; }
+  html:has(dialog[open]) { overflow: hidden; }
+  /* Anchors and keyboard focus stop below the sticky header. */
+  html { scroll-padding-top: 4.5rem; }
+  a, button, input, textarea, summary { touch-action: manipulation; -webkit-tap-highlight-color: rgb(184 146 74 / 0.25); }
+  /* No rubber-band bounce with a mouse or trackpad; touch screens keep pull-to-refresh. */
+  @media (pointer: fine) { html { overscroll-behavior: none; } }
+  ::selection { background: var(--color-brass); color: var(--color-green-deep); }
+  /* Darker than brass, so the ring stays 3:1 on limewash, ink and wine. */
+  :focus-visible { outline: 2px solid #96732f; outline-offset: 3px; }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-340 px-3 md:px-10; }
+/* Section headings. */
+@utility title { @apply font-display text-[1.75rem] font-light md:text-4xl; }
+@utility arch { border-radius: 999px 999px 0 0; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
